@@ -2,38 +2,73 @@ BIAYA_ANAK = 25000
 BIAYA_DEWASA = 50000
 BIAYA_LANSIA = 30000
 
-data_pasien = []
-
 
 def hitung_biaya(umur):
     if umur < 12:
         return BIAYA_ANAK
 
-    elif umur < 60:
+    if umur < 60:
         return BIAYA_DEWASA
 
     return BIAYA_LANSIA
 
 
-while True:
-    print("\n1. Tambah Pasien")
-    print("2. Lihat Pasien")
-    print("3. Keluar")
+def tambah_pasien(data_pasien):
+    nama = input("Nama Pasien : ")
+    umur = int(input("Umur Pasien : "))
+    keluhan = input("Keluhan Pasien : ")
 
-    pilihan = input("Pilih : ")
+    biaya = hitung_biaya(umur)
 
-    if pilihan == "1":
-        nama = input("Nama : ")
-        umur = int(input("Umur : "))
-        keluhan = input("Keluhan : ")
+    data_pasien.append({
+        "nama": nama,
+        "umur": umur,
+        "keluhan": keluhan,
+        "biaya": biaya
+    })
 
-        biaya = hitung_biaya(umur)
+    print("Data pasien berhasil ditambahkan.")
 
-        data_pasien.append([nama, umur, keluhan, biaya])
 
-    elif pilihan == "2":
-        for pasien in data_pasien:
-            print(pasien)
+def tampilkan_pasien(data_pasien):
+    if not data_pasien:
+        print("Belum ada data pasien.")
+        return
 
-    elif pilihan == "3":
-        break
+    print("\n=== DATA PASIEN ===")
+
+    for pasien in data_pasien:
+        print(f"Nama     : {pasien['nama']}")
+        print(f"Umur     : {pasien['umur']}")
+        print(f"Keluhan  : {pasien['keluhan']}")
+        print(f"Biaya    : Rp{pasien['biaya']:,}")
+        print("-" * 30)
+
+
+def main():
+    data_pasien = []
+
+    while True:
+        print("\n=== SISTEM KLINIK ===")
+        print("1. Tambah Pasien")
+        print("2. Tampilkan Pasien")
+        print("3. Keluar")
+
+        pilihan = input("Pilih Menu : ")
+
+        if pilihan == "1":
+            tambah_pasien(data_pasien)
+
+        elif pilihan == "2":
+            tampilkan_pasien(data_pasien)
+
+        elif pilihan == "3":
+            print("Program selesai.")
+            break
+
+        else:
+            print("Pilihan tidak tersedia.")
+
+
+if __name__ == "__main__":
+    main()
