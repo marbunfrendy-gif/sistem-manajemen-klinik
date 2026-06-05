@@ -1,5 +1,12 @@
-# Commit 2 - Rename Variables
 data_pasien = []
+
+
+def hitung_biaya(umur):
+    if umur < 12:
+        return 25000
+    elif umur < 60:
+        return 50000
+    return 30000
 
 
 while True:
@@ -14,12 +21,7 @@ while True:
         umur = int(input("Umur : "))
         keluhan = input("Keluhan : ")
 
-        if umur < 12:
-            biaya = 25000
-        elif umur < 60:
-            biaya = 50000
-        else:
-            biaya = 30000
+        biaya = hitung_biaya(umur)
 
         data_pasien.append([nama, umur, keluhan, biaya])
 
