@@ -1,4 +1,6 @@
+# Commit 2 - Rename Variables
 data_pasien = []
+
 
 while True:
     print("\n1. Tambah Pasien")
