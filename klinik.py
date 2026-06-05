@@ -1,12 +1,18 @@
+BIAYA_ANAK = 25000
+BIAYA_DEWASA = 50000
+BIAYA_LANSIA = 30000
+
 data_pasien = []
 
 
 def hitung_biaya(umur):
     if umur < 12:
-        return 25000
+        return BIAYA_ANAK
+
     elif umur < 60:
-        return 50000
-    return 30000
+        return BIAYA_DEWASA
+
+    return BIAYA_LANSIA
 
 
 while True:
